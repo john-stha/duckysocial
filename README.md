@@ -1,6 +1,6 @@
 # duckysocial
 
-Landing page for **duckysocial.com**, offering three services to businesses: social media marketing, website development and ads.
+Landing page for **Ducky Social** (duckysocial.com), offering three services to businesses: social media marketing, website development and ads.
 
 **Live:** https://duckysocial.com (also https://www.duckysocial.com)
 
@@ -8,6 +8,10 @@ Landing page for **duckysocial.com**, offering three services to businesses: soc
 
 - `index.html`: the whole page. HTML, CSS and JS are inline. Fonts come from Google Fonts (Inter Tight).
 - `img/`: three free photos from Unsplash (Unsplash License), one per service card.
+- `favicon.svg`, `favicon.png`, `apple-touch-icon.png`: the duck icon.
+- `og.png`: the 1200×630 share image used when the link is posted on Facebook, LINE, WhatsApp or X.
+- `robots.txt`, `sitemap.xml`: for search engines. AI crawlers are explicitly allowed.
+- `llms.txt`: a plain-text summary of the business for AI assistants.
 - `wrangler.jsonc`: Cloudflare Worker `ducky`, serving this folder as static assets, with duckysocial.com and www.duckysocial.com as custom domains.
 - `.assetsignore`: keeps README and config files from being served.
 
@@ -17,7 +21,35 @@ No build step. Open `index.html` in a browser to preview.
 
 - **Hero:** "Get your business ___ online." with a lime highlight that rotates every 3 seconds through seen, found, chosen, booked and followed (same effect as johncreatives.com). Floating pills, a faint grid and a **Start a project** button.
 - **Services:** three cards. Social media is from $399 a month, Websites from $899 one-time, and Ads from $349 a month.
-- **Let's talk:** clients tick the services they need, then add their name, business and contact. Send opens a pre-filled email to stha.sithu@gmail.com.
+- **Let's talk:** clients tick the services they need, then add their name, business and contact. Send opens a pre-filled email to John.
+- **Chat button:** a floating WhatsApp button (bottom right) that opens a chat directly. The number is never shown on the page. To change it, or to add LINE, edit `WHATSAPP` and `LINE_ID` near the top of the script in `index.html`. A button only appears when its value is filled in.
+
+## SEO basics (done)
+
+- Title and meta description written for search.
+- Canonical URL, robots meta, favicon and app icon.
+- Open Graph and Twitter card tags with `og.png`, so shared links show a preview.
+- Structured data (JSON-LD): `ProfessionalService` with the three services and prices, plus `WebSite`.
+- `sitemap.xml` and `robots.txt`.
+
+## AI search roadmap
+
+The goal is for ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews to understand and recommend Ducky Social.
+
+**Done**
+- AI crawlers allowed in `robots.txt` (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Google-Extended, Applebot-Extended).
+- `llms.txt` with a plain-language summary of the services, prices and who they're for.
+- Structured data describing the business and its offers.
+
+**Next**
+1. Submit the site to Google Search Console and Bing Webmaster Tools, and send in the sitemap. Bing also feeds ChatGPT search.
+2. Create a Google Business Profile, with category Marketing agency, the website link and photos. This matters most for local "near me" searches and AI answers.
+3. Add the location or service area (city or country) to the page and the structured data.
+4. Add an FAQ section with 5 to 6 real client questions, marked up as `FAQPage`. AI answers often quote FAQs.
+5. Add 2 or 3 short case studies with real numbers, each on its own page. AI tools cite concrete results.
+6. Get listed where AI tools look: Clutch, LinkedIn company page, Facebook page, and local business directories, all with the same name and link.
+7. Collect Google reviews from the first clients, then add `Review` and `AggregateRating` markup once they're real.
+8. Every few months, ask ChatGPT, Perplexity and Gemini "best social media agency for small businesses in [city]" and note whether Ducky Social shows up.
 
 ## Deploy
 
@@ -28,8 +60,10 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 - Confirm the real prices (the current ones are samples).
 - Confirm the "+230% engagement" pill in the hero is a real result, or remove it.
-- The page title still says "johnfolio". Rename it if the brand is Ducky Social.
+- The logo in the top-left still reads "johnfolio". Change it to Ducky Social if that's the brand.
+- Add a LINE ID if you want a LINE button.
 
 ## Changelog
 
+- 2026-12-21: Tab title "Ducky Social" and a duck favicon. Added a WhatsApp chat button, SEO basics (description, share image, canonical, structured data, sitemap, robots) and AI-readability (`llms.txt`, AI crawlers allowed). README now has an AI search roadmap.
 - 2026-12-21: First version live on duckysocial.com.

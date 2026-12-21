@@ -1,0 +1,18 @@
+# Ducky Social
+
+> Ducky Social helps small businesses get found online. It offers three services: social media marketing, website development, and ads (Google, Facebook and Instagram). Run by Johnathan Si Thu Htun Aung, a digital marketer with 6+ years across agency, SaaS and B2C work (https://johncreatives.com).
+
+## Services
+
+- Social media marketing: content and posting that turn followers into customers. From $399 a month.
+- Website development: a fast, good-looking website that gets a business found on Google. From $899, one-time.
+- Ads: Google, Facebook and Instagram ads that bring paying customers. From $349 a month, plus ad spend.
+
+## Who it's for
+
+Small and local businesses (cafés, restaurants, shops, salons, clinics, services) that have little or no online presence yet.
+
+## Contact
+
+- Website: https://duckysocial.com/
+- Contact form and WhatsApp chat button: https://duckysocial.com/#talk
