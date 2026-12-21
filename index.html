@@ -34,7 +34,7 @@
       "@id": "https://duckysocial.com/#business",
       "name": "Ducky Social",
       "url": "https://duckysocial.com/",
-      "logo": "https://duckysocial.com/apple-touch-icon.png",
+      "logo": "https://duckysocial.com/img/logo.png",
       "image": "https://duckysocial.com/og.png",
       "description": "Social media marketing, website development and ads for small businesses.",
       "email": "stha.sithu@gmail.com",
@@ -73,6 +73,8 @@ p{margin:0}
 header{padding-block:18px}
 header .w{display:flex;align-items:center;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.03em}
+.logo .lg{height:40px;width:auto;display:block}
+footer .logo .lg{height:52px}
 .logo i{width:32px;height:32px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-style:normal;font-size:17px}
 nav.links{margin-inline:auto;background:var(--stone);border-radius:999px;padding:4px;display:flex}
 nav.links a{padding:9px 16px;border-radius:999px;font-size:14px}
@@ -239,7 +241,7 @@ footer a:hover{color:var(--lime)}
 
 <header>
   <div class="w">
-    <a class="logo" href="#top"><img src="favicon.svg" alt="" width="32" height="32" style="border-radius:9px">Ducky Social</a>
+    <a class="logo" href="#top"><img class="lg" src="img/logo.png" alt="Ducky Social" width="900" height="363"></a>
     <nav class="links">
       <a href="#services">Services</a>
       <a href="#work">Work</a>
@@ -344,7 +346,7 @@ footer a:hover{color:var(--lime)}
   <div class="w">
     <div class="fgrid">
       <div class="fb">
-        <a class="logo" href="#top"><img src="favicon.svg" alt="" width="32" height="32" style="border-radius:9px">Ducky Social</a>
+        <a class="logo" href="#top"><img class="lg" src="img/logo-light.png" alt="Ducky Social" width="900" height="363"></a>
         <p>Social media, websites and ads that help small businesses get found and chosen.</p>
         <a class="pill" href="#talk">Start a project ›</a>
       </div>

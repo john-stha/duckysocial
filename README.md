@@ -8,6 +8,7 @@ Landing page for **Ducky Social** (duckysocial.com), offering three services to 
 
 - `index.html`: the whole page. HTML, CSS and JS are inline. Fonts come from Google Fonts (Inter Tight).
 - `img/`: free photos from Unsplash (Unsplash License). `social/web/ads.jpg` are the service cards; `s-*`, `w-*`, `a-*` are the Sample work cards.
+- `img/logo.png`, `img/logo-light.png`: the Ducky Social logo (light version is used on the dark footer).
 - `favicon.svg`, `favicon.png`, `apple-touch-icon.png`: the duck icon.
 - `og.png`: the 1200×630 share image used when the link is posted on Facebook, LINE, WhatsApp or X.
 - `robots.txt`, `sitemap.xml`: for search engines. AI crawlers are explicitly allowed.
@@ -67,6 +68,7 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 ## Changelog
 
+- 2026-12-21: Replaced the text logo with the Ducky Social logo in the header and footer.
 - 2026-12-21: New professional footer. Sample cards are now 4:3 landscape.
 - 2026-12-21: Social, website and ad samples are now all the same card size.
 - 2026-12-21: Sample work cards are bigger and scroll sideways on desktop too, with ← → buttons.
