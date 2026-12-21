@@ -7,7 +7,7 @@ Landing page for **Ducky Social** (duckysocial.com), offering three services to 
 ## What's in here
 
 - `index.html`: the whole page. HTML, CSS and JS are inline. Fonts come from Google Fonts (Inter Tight).
-- `img/`: three free photos from Unsplash (Unsplash License), one per service card.
+- `img/`: free photos from Unsplash (Unsplash License). `social/web/ads.jpg` are the service cards; `s-*`, `w-*`, `a-*` are the Sample work cards.
 - `favicon.svg`, `favicon.png`, `apple-touch-icon.png`: the duck icon.
 - `og.png`: the 1200×630 share image used when the link is posted on Facebook, LINE, WhatsApp or X.
 - `robots.txt`, `sitemap.xml`: for search engines. AI crawlers are explicitly allowed.
@@ -21,6 +21,7 @@ No build step. Open `index.html` in a browser to preview.
 
 - **Hero:** "Get your business ___ online." with a lime highlight that rotates every 3 seconds through seen, found, chosen, booked and followed (same effect as johncreatives.com). Floating pills, a faint grid and a **Start a project** button.
 - **Services:** three cards. Social media is from $399 a month, Websites from $899 one-time, and Ads from $349 a month.
+- **Sample work:** tabs for Social media, Websites and Ads, each in its own style. Social media shows phone frames with Instagram posts, Websites shows browser windows with homepages, and Ads shows sponsored Facebook/Instagram posts. These are concept samples with example business names. Replace them with real client work by swapping the images in `img/` and the names in the `soc`, `web` and `ads` cards in `index.html`.
 - **Let's talk:** clients tick the services they need, then add their name, business and contact. Send opens a pre-filled email to John.
 - **Chat button:** a floating WhatsApp button (bottom right) that opens a chat directly. The number is never shown on the page. To change it, or to add LINE, edit `WHATSAPP` and `LINE_ID` near the top of the script in `index.html`. A button only appears when its value is filled in.
 
@@ -58,12 +59,14 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 ## To do before promoting
 
+- Replace the concept samples with real client work as it comes in.
 - Confirm the real prices (the current ones are samples).
 - Confirm the "+230% engagement" pill in the hero is a real result, or remove it.
 - Add a LINE ID if you want a LINE button.
 
 ## Changelog
 
+- 2026-12-21: Added the Sample work section with Social media, Websites and Ads tabs, plus a Work link in the nav.
 - 2026-12-21: Logo and footer now say "Ducky Social", with the duck icon.
 - 2026-12-21: Tab title "Ducky Social" and a duck favicon. Added a WhatsApp chat button, SEO basics (description, share image, canonical, structured data, sitemap, robots) and AI-readability (`llms.txt`, AI crawlers allowed). README now has an AI search roadmap.
 - 2026-12-21: First version live on duckysocial.com.
