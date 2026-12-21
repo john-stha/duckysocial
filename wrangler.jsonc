@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ducky",
+  "account_id": "9bbfab93cac3fd0796f0f63727cf13ce",
+  "compatibility_date": "2026-06-22",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    { "pattern": "duckysocial.com", "custom_domain": true },
+    { "pattern": "www.duckysocial.com", "custom_domain": true }
+  ]
+}

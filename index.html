@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>johnfolio</title>
+<meta name="claude:search" content="Minimal landing page for johnfolio, offering social media marketing, website development and ads to businesses. A white page with huge bold sans-serif type on a faint grid, a lime-highlighted word in the headline that cycles every few seconds, floating bright pills and a thin connector line, three rounded service cards in lime, stone and pink with photos, and a short contact form. Clean studio-style agency site.">
+<meta name="description" content="Social media, websites and ads for businesses ready to grow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0e0e0e;--mute:#6f6f6f;--line:#ececec;--stone:#f2f0eb;--lime:#d6fb3c;--pink:#f6c2f2;--orange:#ff5a1f;--cyan:#2fe3f0;--yellow:#ffe14a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 "Inter Tight",Arial,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:.98;margin:0}
+p{margin:0}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.dark{background:var(--ink);color:#fff}
+.dark:hover{background:var(--orange)}
+.soft{background:var(--stone)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
+header{padding-block:18px}
+header .w{display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.03em}
+.logo i{width:32px;height:32px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-style:normal;font-size:17px}
+nav.links{margin-inline:auto;background:var(--stone);border-radius:999px;padding:4px;display:flex}
+nav.links a{padding:9px 16px;border-radius:999px;font-size:14px}
+nav.links a:hover{background:#fff}
+@media(max-width:720px){nav.links{display:none}header .pill{margin-left:auto}}
+
+.hero{position:relative;overflow:hidden;padding-block:clamp(56px,9vw,120px) clamp(72px,10vw,140px);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:center}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,#fff);pointer-events:none}
+.hero .w{position:relative;z-index:2;text-align:center}
+.hero h1{font-size:clamp(44px,8.6vw,124px);max-width:11ch;margin:0 auto}
+.chip{display:inline-block;width:.62em;height:.86em;border-radius:.14em;background:var(--orange);vertical-align:-.06em;transform:rotate(8deg);margin-inline:.08em;box-shadow:0 .06em .2em rgba(255,90,31,.35)}
+.hl{display:inline-block;background:var(--lime);border-radius:.14em;padding:0 .1em .04em;white-space:nowrap;vertical-align:bottom;overflow:hidden;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.hl span{display:inline-block;transition:opacity .25s,transform .25s}
+.hl span.out{opacity:0;transform:translateY(.3em)}
+.hero p{color:var(--mute);margin:24px auto 30px;font-size:clamp(17px,1.6vw,19px);max-width:36ch}
+.hero .pill{min-height:52px;padding:0 26px;font-size:16px}
+.float{position:absolute;z-index:1;font-weight:500;white-space:nowrap}
+.f1{left:7%;top:18%;width:68px;height:68px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;box-shadow:0 0 30px rgba(47,227,240,.55);font-size:34px;color:#fff}
+.f2{right:7%;top:22%;background:var(--orange);color:#fff;padding:12px 20px;border-radius:999px;box-shadow:0 0 30px rgba(255,90,31,.45)}
+.f3{left:9%;bottom:16%;z-index:2;background:var(--pink);color:#9b3c96;padding:12px 22px;border-radius:999px;box-shadow:0 0 30px rgba(246,194,242,.8)}
+.f3::after{content:"";position:absolute;right:-14px;top:-12px;border:9px solid transparent;border-left:16px solid var(--pink);transform:rotate(-40deg)}
+.f4{right:9%;bottom:34%;z-index:2;background:var(--yellow);color:#6d5c00;padding:12px 22px;border-radius:999px;box-shadow:0 0 30px rgba(255,225,74,.7)}
+.f5{left:-2%;right:-2%;bottom:8%;height:200px;width:104%}
+@media(max-width:900px){.f1,.f2,.f3,.f4,.f5{display:none}}
+
+.svc{padding-block:clamp(48px,7vw,96px)}
+.svc .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.svc h2{font-size:clamp(34px,4.6vw,60px);max-width:14ch}
+.svc .top p{color:var(--mute);max-width:34ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border-radius:26px;background:var(--stone);display:flex;flex-direction:column;overflow:hidden}
+.card .hd{padding:22px 22px 26px}
+.tags{display:flex;gap:6px;margin-bottom:22px}
+.tags span{background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500}
+.card h3{font-size:clamp(30px,3vw,40px);margin-bottom:10px}
+.card p{font-size:15.5px;color:#454545;max-width:32ch}
+.vis{margin:0 10px 10px;border-radius:20px;height:260px;background:#ddd;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.go{position:absolute;z-index:2;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.85);border-radius:999px;padding:6px 6px 6px 14px;font-size:14px;font-weight:500}
+.go b{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:500}
+.card:hover .go b{background:var(--orange)}
+/* social visual */
+.v1{background:#1a1a1a}
+.posts{display:grid;grid-template-columns:repeat(3,52px);gap:6px;transform:rotate(-6deg) translateY(-14px)}
+.posts i{height:52px;border-radius:10px;display:block}
+/* web visual */
+.v2{background:var(--ink)}
+.browser{width:76%;height:150px;background:#fff;border-radius:12px;transform:translateY(-14px);overflow:hidden}
+.browser .bar{height:20px;background:var(--stone);display:flex;gap:5px;align-items:center;padding-left:9px}
+.browser .bar i{width:7px;height:7px;border-radius:50%;background:#cfcfcf}
+.browser .bd{padding:12px;display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.browser .bd b{display:block;height:9px;border-radius:5px;background:var(--ink);margin-bottom:6px}
+.browser .bd b+b{width:70%;background:#d9d9d9}
+.browser .bd em{display:block;width:54px;height:18px;border-radius:9px;background:var(--orange);margin-top:10px}
+.browser .bd span{border-radius:8px;background:var(--lime);height:74px}
+/* ads visual */
+.v3{background:#1a1a1a}
+.bars{display:flex;align-items:end;gap:10px;height:130px;transform:translateY(-16px)}
+.bars i{width:26px;border-radius:8px 8px 4px 4px;background:var(--pink);display:block}
+.bars i:last-child{background:var(--yellow)}
+.lift{position:absolute;z-index:2;right:16px;top:16px;background:var(--lime);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+
+.talk{padding-block:clamp(56px,8vw,110px)}
+.talk .box{background:var(--stone);border-radius:32px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+@media(max-width:860px){.talk .box{grid-template-columns:minmax(0,1fr)}}
+.talk h2{font-size:clamp(44px,7vw,96px)}
+.talk .box>div>p{color:var(--mute);margin-top:18px;max-width:34ch}
+.talk .mail{display:inline-block;margin-top:18px;font-weight:500;border-bottom:1px solid currentColor}
+form{display:grid;gap:12px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 6px}
+.picks legend{font-size:14px;color:var(--mute);margin-bottom:10px}
+.pk{position:relative}
+.pk input{position:absolute;opacity:0;width:1px;height:1px}
+.pk span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;font-weight:500;font-size:15px;cursor:pointer}
+.pk input:checked+span{background:var(--ink);color:#fff}
+.pk input:focus-visible+span{outline:2px solid var(--orange);outline-offset:3px}
+input,textarea{font:16px "Inter Tight",Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid transparent;border-radius:16px;padding:14px 16px;min-height:52px;width:100%}
+input:focus,textarea:focus{outline:0;border-color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+form .pill{justify-self:start;min-height:52px;padding:0 28px;font-size:16px;margin-top:6px}
+#done{font-size:15px;color:var(--mute)}
+#copy{background:none;border:0;padding:0;font:500 15px "Inter Tight",sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;justify-self:start}
+
+footer{padding:8px 0 32px;font-size:14px;color:var(--mute)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <a class="logo" href="#top"><i>✳</i>johnfolio</a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#talk">Contact</a>
+    </nav>
+    <a class="pill dark" href="#talk">Let's talk ›</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="float f1" aria-hidden="true">✳</div>
+  <div class="float f2" aria-hidden="true">+230% engagement</div>
+  <div class="float f3" aria-hidden="true">Social media</div>
+  <div class="float f4" aria-hidden="true">Websites · Ads</div>
+  <svg class="float f5" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150c150 0 200 30 260-40S300 20 360 20" fill="none" stroke="#0e0e0e" stroke-width="1.2"/><circle cx="360" cy="20" r="6" fill="#0e0e0e"/><path d="M840 40c120 0 140 10 170 80s60 70 190 70" fill="none" stroke="#0e0e0e" stroke-width="1.2"/><circle cx="840" cy="40" r="6" fill="#0e0e0e"/></svg>
+  <div class="w">
+    <h1>Get your business <span class="chip" aria-hidden="true"></span> <span class="hl" id="rot" data-rotate="seen, found, chosen, booked, followed">seen</span> online.</h1>
+    <p>Social media, websites and ads for businesses ready to grow.</p>
+    <a class="pill dark" href="#talk">Start a project</a>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="w">
+    <div class="top">
+      <h2>Three things, done well.</h2>
+      <p>Pick one, or let them work together.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="#talk" data-pick="s-social" style="background:var(--lime)">
+        <div class="hd"><div class="tags"><span>Monthly</span><span>From $399</span></div><h3>Social media</h3><p>Content and posting that turn followers into customers.</p></div>
+        <div class="vis"><img src="img/social.jpg" alt="Hands holding a phone with a social media feed" loading="lazy"><span class="go">Start <b>→</b></span></div>
+      </a>
+      <a class="card" href="#talk" data-pick="s-web">
+        <div class="hd"><div class="tags"><span>One-time</span><span>From $899</span></div><h3>Websites</h3><p>A fast, good-looking site that gets you found on Google.</p></div>
+        <div class="vis"><img src="img/web.jpg" alt="A laptop open on a wooden desk" loading="lazy"><span class="go">Start <b>→</b></span></div>
+      </a>
+      <a class="card" href="#talk" data-pick="s-ads" style="background:var(--pink)">
+        <div class="hd"><div class="tags"><span>Monthly</span><span>From $349</span></div><h3>Ads</h3><p>Google, Facebook and Instagram ads that bring paying customers.</p></div>
+        <div class="vis"><img src="img/ads.jpg" alt="Two cafe owners standing proudly in their shop" loading="lazy"><span class="go">Start <b>→</b></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="talk" id="talk">
+  <div class="w">
+    <div class="box">
+      <div>
+        <h2>Let's talk.</h2>
+        <p>Tell me what you need. I'll reply with a plan and a price.</p>
+        <a class="mail" href="mailto:stha.sithu@gmail.com">stha.sithu@gmail.com</a>
+      </div>
+      <form id="lead" novalidate>
+        <fieldset class="picks">
+          <legend>I need</legend>
+          <label class="pk"><input type="checkbox" id="s-social" value="Social media"><span>Social media</span></label>
+          <label class="pk"><input type="checkbox" id="s-web" value="Website"><span>Website</span></label>
+          <label class="pk"><input type="checkbox" id="s-ads" value="Ads"><span>Ads</span></label>
+        </fieldset>
+        <div class="two">
+          <input id="f-name" placeholder="Your name" aria-label="Your name" autocomplete="name">
+          <input id="f-biz" placeholder="Business name" aria-label="Business name" autocomplete="organization">
+        </div>
+        <input id="f-contact" placeholder="Phone, WhatsApp or email" aria-label="Phone, WhatsApp or email" autocomplete="email">
+        <textarea id="f-msg" rows="2" placeholder="Anything else (optional)" aria-label="Anything else"></textarea>
+        <button class="pill dark" type="submit">Send ›</button>
+        <span id="done" role="status"></span>
+        <button type="button" id="copy" hidden>Copy my message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w"><span>johnfolio</span><span>Prices shown are samples for this draft. Photos from Unsplash.</span></div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const rot=$('rot'),words=rot.dataset.rotate.split(',').map(w=>w.trim());
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let k=0;const inner=document.createElement('span');inner.textContent=words[0];rot.textContent='';rot.append(inner);
+  const fit=()=>{rot.style.width='auto';rot.style.width=rot.getBoundingClientRect().width+'px'};
+  document.fonts?.ready.then(fit);addEventListener('resize',fit);
+  setInterval(()=>{
+    inner.classList.add('out');
+    setTimeout(()=>{
+      k=(k+1)%words.length;
+      const probe=rot.cloneNode(false);probe.removeAttribute('id');probe.style.cssText='position:absolute;visibility:hidden;width:auto';probe.textContent=words[k];rot.parentNode.append(probe);
+      const w=probe.getBoundingClientRect().width;probe.remove();
+      rot.style.width=w+'px';inner.textContent=words[k];inner.classList.remove('out');
+    },250);
+  },3000);
+}
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const c=$(a.dataset.pick);if(!c.checked)c.click()}));
+const TO='stha.sithu@gmail.com';let msg='';
+$('lead').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=i=>$(i).value.trim();
+  const picks=['s-social','s-web','s-ads'].filter(i=>$(i).checked).map(i=>$(i).value).join(', ')||'Not sure yet';
+  if(!v('f-name')||!v('f-contact')){$('done').textContent='Please add your name and a way to reach you.';return}
+  msg=`Hi John,\n\nI need: ${picks}\n\nName: ${v('f-name')}\nBusiness: ${v('f-biz')||'-'}\nContact: ${v('f-contact')}\n\n${v('f-msg')}`;
+  location.href=`mailto:${TO}?subject=${encodeURIComponent('New project: '+(v('f-biz')||v('f-name')))}&body=${encodeURIComponent(msg)}`;
+  $('done').textContent=`Your email app should open with the message ready. If not, copy it and send it to ${TO}.`;
+  $('copy').hidden=false;
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy failed, please email '+TO}});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
