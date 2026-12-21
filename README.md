@@ -60,10 +60,10 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 - Confirm the real prices (the current ones are samples).
 - Confirm the "+230% engagement" pill in the hero is a real result, or remove it.
-- The logo in the top-left still reads "johnfolio". Change it to Ducky Social if that's the brand.
 - Add a LINE ID if you want a LINE button.
 
 ## Changelog
 
+- 2026-12-21: Logo and footer now say "Ducky Social", with the duck icon.
 - 2026-12-21: Tab title "Ducky Social" and a duck favicon. Added a WhatsApp chat button, SEO basics (description, share image, canonical, structured data, sitemap, robots) and AI-readability (`llms.txt`, AI crawlers allowed). README now has an AI search roadmap.
 - 2026-12-21: First version live on duckysocial.com.
