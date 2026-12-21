@@ -21,7 +21,7 @@ No build step. Open `index.html` in a browser to preview.
 
 - **Hero:** "Get your business ___ online." with a lime highlight that rotates every 3 seconds through seen, found, chosen, booked and followed (same effect as johncreatives.com). Floating pills, a faint grid and a **Start a project** button.
 - **Services:** three cards. Social media is from $399 a month, Websites from $899 one-time, and Ads from $349 a month.
-- **Sample work:** tabs for Social media, Websites and Ads, each in its own style. Social media shows phone frames with Instagram posts, Websites shows browser windows with homepages, and Ads shows sponsored Facebook/Instagram posts. These are concept samples with example business names. Replace them with real client work by swapping the images in `img/` and the names in the `soc`, `web` and `ads` cards in `index.html`.
+- **Sample work:** tabs for Social media, Websites and Ads, each in its own style. The cards are large (about 440px) and scroll left to right on every screen, using swipe, trackpad, the ← → buttons or the arrow keys. Social media shows phone frames with Instagram posts, Websites shows browser windows with homepages, and Ads shows sponsored Facebook/Instagram posts. These are concept samples with example business names. Replace them with real client work by swapping the images in `img/` and the names in the `soc`, `web` and `ads` cards in `index.html`.
 - **Let's talk:** clients tick the services they need, then add their name, business and contact. Send opens a pre-filled email to John.
 - **Chat button:** a floating WhatsApp button (bottom right) that opens a chat directly. The number is never shown on the page. To change it, or to add LINE, edit `WHATSAPP` and `LINE_ID` near the top of the script in `index.html`. A button only appears when its value is filled in.
 
@@ -66,6 +66,7 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 ## Changelog
 
+- 2026-12-21: Sample work cards are bigger and scroll sideways on desktop too, with ← → buttons.
 - 2026-12-21: Added the Sample work section with Social media, Websites and Ads tabs, plus a Work link in the nav.
 - 2026-12-21: Logo and footer now say "Ducky Social", with the duck icon.
 - 2026-12-21: Tab title "Ducky Social" and a duck favicon. Added a WhatsApp chat button, SEO basics (description, share image, canonical, structured data, sitemap, robots) and AI-readability (`llms.txt`, AI crawlers allowed). README now has an AI search roadmap.

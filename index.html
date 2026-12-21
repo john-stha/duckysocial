@@ -143,13 +143,17 @@ nav.links a:hover{background:#fff}
 .tabs{display:flex;gap:6px;background:var(--stone);border-radius:999px;padding:5px}
 .tabs button{border:0;background:none;font:500 15px "Inter Tight",sans-serif;padding:0 18px;min-height:42px;border-radius:999px;cursor:pointer;color:var(--ink)}
 .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
-.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(4vw,16px);padding:4px max(4vw,16px) 14px;margin-inline:calc(-1 * max(4vw,16px));scrollbar-width:thin;overscroll-behavior-x:contain}
+.panel>*{flex:0 0 min(440px,82vw);scroll-snap-align:start;min-width:0}
 .panel[hidden]{display:none}
-@media(max-width:860px){.panel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.panel>*{flex:0 0 78%;scroll-snap-align:start}}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:0;background:var(--stone);font-size:18px;cursor:pointer;color:var(--ink)}
+.arrows button:hover{background:var(--ink);color:#fff}
+.wctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cap{margin-top:12px;font-size:15px}.cap b{font-weight:600}.cap span{color:var(--mute)}
 .wnote{font-size:13px;color:var(--mute);margin-top:16px}
 /* social: phone */
-.ph{background:#0e0e0e;border-radius:34px;padding:9px;max-width:300px;margin-inline:auto;width:100%}
+.ph{background:#0e0e0e;border-radius:40px;padding:10px;max-width:380px;margin-inline:auto;width:100%}
 .ph .sc{background:#fff;border-radius:26px;overflow:hidden;font-size:13px}
 .ph .bar{display:flex;align-items:center;gap:8px;padding:12px 12px 10px}
 .ph .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(45deg,#ffd21f,#ff5a1f,#f6c2f2);padding:2px}
@@ -168,7 +172,7 @@ nav.links a:hover{background:#fff}
 .br .pg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.05) 75%)}
 .br .ov{position:absolute;inset:0;z-index:1;color:#fff;padding:14px 18px;display:flex;flex-direction:column}
 .br nav{display:flex;justify-content:space-between;font-size:11px;opacity:.9}
-.br h4{margin:auto 0 8px;font:600 clamp(20px,2.2vw,28px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;max-width:9ch}
+.br h4{margin:auto 0 10px;font:600 clamp(24px,2.6vw,34px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;max-width:9ch}
 .br .ov em{font-style:normal;align-self:start;font-size:11px;font-weight:600;padding:6px 12px;border-radius:999px}
 /* ads: sponsored post */
 .ad{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line)}
@@ -269,10 +273,13 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="w">
     <div class="top">
       <h2>Sample work</h2>
+      <div class="wctl">
       <div class="tabs" role="tablist" aria-label="Sample work by service">
         <button role="tab" id="t-social" aria-controls="p-social" aria-selected="true">Social media</button>
         <button role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1">Websites</button>
         <button role="tab" id="t-ads" aria-controls="p-ads" aria-selected="false" tabindex="-1">Ads</button>
+      </div>
+      <div class="arrows"><button type="button" id="w-prev" aria-label="Previous sample">←</button><button type="button" id="w-next" aria-label="Next sample">→</button></div>
       </div>
     </div>
     <div class="panel" role="tabpanel" id="p-social" aria-labelledby="t-social"><figure style="margin:0"><div class="ph"><div class="sc"><div class="bar"><span class="av"><i></i></span><b>beanandbloom.cafe</b></div><img src="img/s-cafe.jpg" alt="" loading="lazy"><div class="act">♡ ◯ ➤</div><div class="txt"><b>beanandbloom.cafe</b> Monday mood: oat flat white and a slow start ☕</div></div></div><figcaption class="cap"><b>Bean &amp; Bloom Café</b> <span>· Instagram content</span></figcaption></figure><figure style="margin:0"><div class="ph"><div class="sc"><div class="bar"><span class="av"><i></i></span><b>studiomira</b></div><img src="img/s-salon.jpg" alt="" loading="lazy"><div class="act">♡ ◯ ➤</div><div class="txt"><b>studiomira</b> Fresh blowout, fresh week. Book your slot via the link in bio</div></div></div><figcaption class="cap"><b>Studio Mira</b> <span>· Instagram content</span></figcaption></figure><figure style="margin:0"><div class="ph"><div class="sc"><div class="bar"><span class="av"><i></i></span><b>ironhouse.gym</b></div><img src="img/s-gym.jpg" alt="" loading="lazy"><div class="act">♡ ◯ ➤</div><div class="txt"><b>ironhouse.gym</b> Week 1 of the 6-week strength challenge starts now 💪</div></div></div><figcaption class="cap"><b>Iron House Gym</b> <span>· Instagram content</span></figcaption></figure></div>
@@ -346,6 +353,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const pick=t=>{tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on})};
 tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}})});
+const cur=()=>document.querySelector('.panel:not([hidden])');
+const step=d=>{const p=cur(),c=p.firstElementChild;p.scrollBy({left:d*(c.getBoundingClientRect().width+22),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('w-prev').addEventListener('click',()=>step(-1));$('w-next').addEventListener('click',()=>step(1));
+document.querySelectorAll('.panel').forEach(p=>{p.tabIndex=0;p.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}})});
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const c=$(a.dataset.pick);if(!c.checked)c.click()}));
 const TO='stha.sithu@gmail.com';let msg='';
 $('lead').addEventListener('submit',e=>{
