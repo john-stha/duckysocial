@@ -136,6 +136,51 @@ nav.links a:hover{background:#fff}
 .bars i:last-child{background:var(--yellow)}
 .lift{position:absolute;z-index:2;right:16px;top:16px;background:var(--lime);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
 
+
+.work{padding-block:clamp(40px,6vw,88px)}
+.work .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.work h2{font-size:clamp(34px,4.6vw,60px)}
+.tabs{display:flex;gap:6px;background:var(--stone);border-radius:999px;padding:5px}
+.tabs button{border:0;background:none;font:500 15px "Inter Tight",sans-serif;padding:0 18px;min-height:42px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.panel[hidden]{display:none}
+@media(max-width:860px){.panel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.panel>*{flex:0 0 78%;scroll-snap-align:start}}
+.cap{margin-top:12px;font-size:15px}.cap b{font-weight:600}.cap span{color:var(--mute)}
+.wnote{font-size:13px;color:var(--mute);margin-top:16px}
+/* social: phone */
+.ph{background:#0e0e0e;border-radius:34px;padding:9px;max-width:300px;margin-inline:auto;width:100%}
+.ph .sc{background:#fff;border-radius:26px;overflow:hidden;font-size:13px}
+.ph .bar{display:flex;align-items:center;gap:8px;padding:12px 12px 10px}
+.ph .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(45deg,#ffd21f,#ff5a1f,#f6c2f2);padding:2px}
+.ph .av i{display:block;width:100%;height:100%;border-radius:50%;background:#fff}
+.ph .bar b{font-weight:600}
+.ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.ph .act{display:flex;gap:12px;padding:10px 12px 4px;font-size:18px}
+.ph .txt{padding:0 12px 14px;line-height:1.4}
+/* websites: browser */
+.br{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(0,0,0,.08)}
+.br .tb{height:30px;background:var(--stone);display:flex;align-items:center;gap:6px;padding:0 12px}
+.br .tb i{width:9px;height:9px;border-radius:50%;background:#d0d0d0}
+.br .tb span{margin-left:10px;background:#fff;border-radius:999px;font-size:11px;padding:2px 12px;color:var(--mute)}
+.br .pg{position:relative;aspect-ratio:16/11}
+.br .pg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.br .pg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.05) 75%)}
+.br .ov{position:absolute;inset:0;z-index:1;color:#fff;padding:14px 18px;display:flex;flex-direction:column}
+.br nav{display:flex;justify-content:space-between;font-size:11px;opacity:.9}
+.br h4{margin:auto 0 8px;font:600 clamp(20px,2.2vw,28px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;max-width:9ch}
+.br .ov em{font-style:normal;align-self:start;font-size:11px;font-weight:600;padding:6px 12px;border-radius:999px}
+/* ads: sponsored post */
+.ad{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.ad .hd2{display:flex;align-items:center;gap:9px;padding:12px 14px;font-size:13px}
+.ad .hd2 i{width:30px;height:30px;border-radius:50%;flex:none}
+.ad .hd2 small{display:block;color:var(--mute);font-size:12px}
+.ad p{padding:0 14px 10px;font-size:14px}
+.ad img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.ad .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--stone);padding:12px 14px}
+.ad .ft small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase}
+.ad .ft b{font-weight:600;font-size:14px}
+.ad .ft em{font-style:normal;flex:none;background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500}
 .talk{padding-block:clamp(56px,8vw,110px)}
 .talk .box{background:var(--stone);border-radius:32px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
 @media(max-width:860px){.talk .box{grid-template-columns:minmax(0,1fr)}}
@@ -173,9 +218,10 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <header>
   <div class="w">
-    <a class="logo" href="#top"><img src="/favicon.svg" alt="" width="32" height="32" style="border-radius:9px">Ducky Social</a>
+    <a class="logo" href="#top"><img src="favicon.svg" alt="" width="32" height="32" style="border-radius:9px">Ducky Social</a>
     <nav class="links">
       <a href="#services">Services</a>
+      <a href="#work">Work</a>
       <a href="#talk">Contact</a>
     </nav>
     <a class="pill dark" href="#talk">Let's talk ›</a>
@@ -216,6 +262,23 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="vis"><img src="img/ads.jpg" alt="Two cafe owners standing proudly in their shop" loading="lazy"><span class="go">Start <b>→</b></span></div>
       </a>
     </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="w">
+    <div class="top">
+      <h2>Sample work</h2>
+      <div class="tabs" role="tablist" aria-label="Sample work by service">
+        <button role="tab" id="t-social" aria-controls="p-social" aria-selected="true">Social media</button>
+        <button role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1">Websites</button>
+        <button role="tab" id="t-ads" aria-controls="p-ads" aria-selected="false" tabindex="-1">Ads</button>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-social" aria-labelledby="t-social"><figure style="margin:0"><div class="ph"><div class="sc"><div class="bar"><span class="av"><i></i></span><b>beanandbloom.cafe</b></div><img src="img/s-cafe.jpg" alt="" loading="lazy"><div class="act">♡ ◯ ➤</div><div class="txt"><b>beanandbloom.cafe</b> Monday mood: oat flat white and a slow start ☕</div></div></div><figcaption class="cap"><b>Bean &amp; Bloom Café</b> <span>· Instagram content</span></figcaption></figure><figure style="margin:0"><div class="ph"><div class="sc"><div class="bar"><span class="av"><i></i></span><b>studiomira</b></div><img src="img/s-salon.jpg" alt="" loading="lazy"><div class="act">♡ ◯ ➤</div><div class="txt"><b>studiomira</b> Fresh blowout, fresh week. Book your slot via the link in bio</div></div></div><figcaption class="cap"><b>Studio Mira</b> <span>· Instagram content</span></figcaption></figure><figure style="margin:0"><div class="ph"><div class="sc"><div class="bar"><span class="av"><i></i></span><b>ironhouse.gym</b></div><img src="img/s-gym.jpg" alt="" loading="lazy"><div class="act">♡ ◯ ➤</div><div class="txt"><b>ironhouse.gym</b> Week 1 of the 6-week strength challenge starts now 💪</div></div></div><figcaption class="cap"><b>Iron House Gym</b> <span>· Instagram content</span></figcaption></figure></div>
+    <div class="panel" role="tabpanel" id="p-web" aria-labelledby="t-web" hidden><figure style="margin:0"><div class="br"><div class="tb"><i></i><i></i><i></i><span>crustbakery.com</span></div><div class="pg"><img src="img/w-bakery.jpg" alt="" loading="lazy"><div class="ov"><nav><b>Crust Bakery</b><span>Menu · About · Contact</span></nav><h4>Bread baked every morning.</h4><em style="background:#ffd21f;color:#1a1400">Visit us</em></div></div></div><figcaption class="cap"><b>Crust Bakery</b> <span>· Website</span></figcaption></figure><figure style="margin:0"><div class="br"><div class="tb"><i></i><i></i><i></i><span>brightsmile.clinic</span></div><div class="pg"><img src="img/w-dental.jpg" alt="" loading="lazy"><div class="ov"><nav><b>Bright Smile Dental</b><span>Menu · About · Contact</span></nav><h4>Gentle care, same-week visits.</h4><em style="background:#2fe3f0;color:#06333a">Visit us</em></div></div></div><figcaption class="cap"><b>Bright Smile Dental</b> <span>· Website</span></figcaption></figure><figure style="margin:0"><div class="br"><div class="tb"><i></i><i></i><i></i><span>noodlelane.co</span></div><div class="pg"><img src="img/w-thai.jpg" alt="" loading="lazy"><div class="ov"><nav><b>Noodle Lane</b><span>Menu · About · Contact</span></nav><h4>Big bowls. Order online.</h4><em style="background:#ff5a1f;color:#fff">Visit us</em></div></div></div><figcaption class="cap"><b>Noodle Lane</b> <span>· Website</span></figcaption></figure></div>
+    <div class="panel" role="tabpanel" id="p-ads" aria-labelledby="t-ads" hidden><figure style="margin:0"><div class="ad"><div class="hd2"><i style="background:#f6c2f2"></i><div><b>Petal Shop</b><small>Sponsored</small></div></div><p>Fresh bouquets, delivered today. Order before 2 pm.</p><img src="img/a-flower.jpg" alt="" loading="lazy"><div class="ft"><div><small>petalshop.co</small><b>Same-day flower delivery</b></div><em>Shop now</em></div></div><figcaption class="cap"><b>Petal Shop</b> <span>· Facebook and Instagram ad</span></figcaption></figure><figure style="margin:0"><div class="ad"><div class="hd2"><i style="background:#d6fb3c"></i><div><b>Lotus Spa</b><small>Sponsored</small></div></div><p>Your first massage is 20% off this month.</p><img src="img/a-spa.jpg" alt="" loading="lazy"><div class="ft"><div><small>lotusspa.co</small><b>Relax in the city</b></div><em>Book now</em></div></div><figcaption class="cap"><b>Lotus Spa</b> <span>· Facebook and Instagram ad</span></figcaption></figure><figure style="margin:0"><div class="ad"><div class="hd2"><i style="background:#ffe14a"></i><div><b>Iron House Gym</b><small>Sponsored</small></div></div><p>Try a week of classes, free. No contract.</p><img src="img/a-fit.jpg" alt="" loading="lazy"><div class="ft"><div><small>ironhouse.gym</small><b>Free 7-day pass</b></div><em>Sign up</em></div></div><figcaption class="cap"><b>Iron House Gym</b> <span>· Facebook and Instagram ad</span></figcaption></figure></div>
+    <p class="wnote">Concept samples showing the style of work. Business names are examples.</p>
   </div>
 </section>
 
@@ -280,6 +343,9 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     },250);
   },3000);
 }
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const pick=t=>{tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}})});
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const c=$(a.dataset.pick);if(!c.checked)c.click()}));
 const TO='stha.sithu@gmail.com';let msg='';
 $('lead').addEventListener('submit',e=>{
