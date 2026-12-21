@@ -144,7 +144,7 @@ nav.links a:hover{background:#fff}
 .tabs button{border:0;background:none;font:500 15px "Inter Tight",sans-serif;padding:0 18px;min-height:42px;border-radius:999px;cursor:pointer;color:var(--ink)}
 .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
 .panel{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(4vw,16px);padding:4px max(4vw,16px) 14px;margin-inline:calc(-1 * max(4vw,16px));scrollbar-width:thin;overscroll-behavior-x:contain}
-.panel{--cw:min(440px,82vw);--ch:calc(var(--cw) * 1.36)}
+.panel{--cw:min(600px,86vw);--ch:calc(var(--cw) * .75)}
 .panel>*{flex:0 0 var(--cw);scroll-snap-align:start;min-width:0}
 .panel[hidden]{display:none}
 .arrows{display:flex;gap:8px}
@@ -154,13 +154,16 @@ nav.links a:hover{background:#fff}
 .cap{margin-top:12px;font-size:15px}.cap b{font-weight:600}.cap span{color:var(--mute)}
 .wnote{font-size:13px;color:var(--mute);margin-top:16px}
 /* social: phone */
-.ph{background:#0e0e0e;border-radius:40px;padding:10px;width:100%;height:var(--ch)}
-.ph .sc{background:#fff;border-radius:30px;overflow:hidden;font-size:13px;height:100%;display:flex;flex-direction:column}
+.ph{background:#0e0e0e;border-radius:30px;padding:8px;width:100%;height:var(--ch)}
+.ph .sc{background:#fff;border-radius:22px;overflow:hidden;font-size:13px;height:100%;display:grid;grid-template-columns:58% 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"img bar" "img txt" "img act"}
 .ph .bar{display:flex;align-items:center;gap:8px;padding:12px 12px 10px}
 .ph .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(45deg,#ffd21f,#ff5a1f,#f6c2f2);padding:2px}
 .ph .av i{display:block;width:100%;height:100%;border-radius:50%;background:#fff}
 .ph .bar b{font-weight:600}
-.ph img{display:block;width:100%;flex:1;min-height:0;object-fit:cover}
+.ph img{grid-area:img;display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.ph .bar{grid-area:bar;border-bottom:1px solid var(--line)}
+.ph .txt{grid-area:txt;padding-top:12px!important}
+.ph .act{grid-area:act;border-top:1px solid var(--line);padding-bottom:12px!important}
 .ph .act{display:flex;gap:12px;padding:10px 12px 4px;font-size:18px}
 .ph .txt{padding:0 12px 14px;line-height:1.4}
 /* websites: browser */
