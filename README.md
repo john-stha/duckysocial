@@ -17,4 +17,4 @@ and Cloudflare creates the DNS records itself because the domain is on the same 
 
 From this repo: `npx wrangler login` once, then `npx wrangler deploy`.
 Or in the Cloudflare dashboard: Workers & Pages > Create > Import a repository >
-john-stha/ducky, branch `main`, deploy command `npx wrangler deploy`.
+john-stha/duckysocial, branch `main`, deploy command `npx wrangler deploy`.
