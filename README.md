@@ -7,7 +7,7 @@ Landing page for **Ducky Social** (duckysocial.com), offering three services to 
 ## What's in here
 
 - `index.html`: the whole page. HTML, CSS and JS are inline. Fonts come from Google Fonts (Inter Tight).
-- `img/`: free photos from Unsplash (Unsplash License). `social/web/ads.jpg` are the service cards; `s-*`, `w-*`, `a-*` are the Sample work cards. `w-dimsum.jpg` is a screenshot of a real dim sum restaurant site concept from the sg-website repo, with the restaurant name and logo hidden (not Unsplash).
+- `img/`: free photos from Unsplash (Unsplash License). `social/web/ads.jpg` are the service cards; `s-*`, `w-*`, `a-*` are the Sample work cards. `w-dimsum.jpg` and `w-pho.jpg` are screenshots of real restaurant site concepts from the sg-website repo, with the restaurant name and logo hidden (not Unsplash).
 - `img/logo.png`, `img/logo-light.png`: the Ducky Social logo (light version is used on the dark footer).
 - `favicon.svg`, `favicon.png`, `apple-touch-icon.png`: the duck icon.
 - `og.png`: the 1200×630 share image used when the link is posted on Facebook, LINE, WhatsApp or X.
@@ -22,7 +22,7 @@ No build step. Open `index.html` in a browser to preview.
 
 - **Hero:** "Get your business ___ online." with a lime highlight that rotates every 3 seconds through seen, found, chosen, booked and followed (same effect as johncreatives.com). Floating pills, a faint grid and a **Start a project** button.
 - **Services:** three cards. Social media is from $399 a month, Websites from $899 one-time, and Ads from $349 a month.
-- **Sample work:** tabs for Social media, Websites and Ads, each in its own style. Every card in every tab is the same 4:3 landscape size (up to 600 × 450px, set by `--cw` and `--ch` on `.panel`). Social posts use the desktop Instagram layout, with the photo on the left and the caption on the right, and they scroll left to right on every screen, using swipe, trackpad, the ← → buttons or the arrow keys. Social media shows phone frames with Instagram posts, Websites shows browser windows with homepages, and Ads shows sponsored Facebook/Instagram posts. The first Websites card is a real site concept for a Singapore dim sum restaurant (from the sg-website repo), shown without its real name or logo. The rest are concept samples with example business names. Replace them with real client work by swapping the images in `img/` and the names in the `soc`, `web` and `ads` cards in `index.html`.
+- **Sample work:** tabs for Social media, Websites and Ads, each in its own style. Every card in every tab is the same 4:3 landscape size (up to 600 × 450px, set by `--cw` and `--ch` on `.panel`). Social posts use the desktop Instagram layout, with the photo on the left and the caption on the right, and they scroll left to right on every screen, using swipe, trackpad, the ← → buttons or the arrow keys. Social media shows phone frames with Instagram posts, Websites shows browser windows with homepages, and Ads shows sponsored Facebook/Instagram posts. The first two Websites cards are real site concepts for a Singapore dim sum restaurant and a Vietnamese restaurant (from the sg-website repo), shown without their real names or logos. The rest are concept samples with example business names. Replace them with real client work by swapping the images in `img/` and the names in the `soc`, `web` and `ads` cards in `index.html`.
 - **Let's talk:** clients tick the services they need, then add their name, business and contact. Send opens a pre-filled email to John.
 - **Footer:** a dark rounded block with the logo, a one-line description, a Start a project button, and Services, Studio and Get in touch links (email, WhatsApp, LinkedIn, plus About John linking to johncreatives.com). Below that are the copyright line, which updates the year automatically, and a large faded wordmark.
 - **Chat button:** a floating WhatsApp button (bottom right) that opens a chat directly. The number is never shown on the page. To change it, or to add LINE, edit `WHATSAPP` and `LINE_ID` near the top of the script in `index.html`. A button only appears when its value is filled in.
@@ -68,6 +68,7 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 ## Changelog
 
+- 2026-12-22: Added a Vietnamese restaurant website concept (img/w-pho.jpg) as the second Websites card, with the real name and shop sign hidden.
 - 2026-12-21: Hid the restaurant's real name and logo on the dim sum card; it now reads "Dim sum restaurant, Singapore".
 - 2026-12-21: Added a dim sum restaurant website concept as the first card in Sample work > Websites (img/w-dimsum.jpg).
 - 2026-12-21: Replaced the text logo with the Ducky Social logo in the header and footer.
