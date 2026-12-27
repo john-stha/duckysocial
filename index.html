@@ -199,7 +199,15 @@ nav.links a:hover{background:#fff}
 .talk h2{font-size:clamp(44px,7vw,96px)}
 .talk .box>div>p{color:var(--mute);margin-top:18px;max-width:34ch}
 .talk .mail{display:inline-block;margin-top:18px;font-weight:500;border-bottom:1px solid currentColor}
-.talk .book{margin-top:28px;background:#fff;border-radius:22px;padding:18px 18px 18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;max-width:460px}
+.talk .book{margin-top:28px;background:#fff;border-radius:22px;padding:18px 18px 18px 22px;max-width:480px}
+.talk .book .bh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+#callreq{display:grid;gap:10px;margin-top:16px}#callreq[hidden],.cdone[hidden],#book-open[hidden]{display:none}
+.talk .box{align-items:start}
+#callreq input,#callreq select{background:var(--stone);min-height:48px}
+select{font:16px "Inter Tight",Arial,sans-serif;color:var(--ink);border:1px solid transparent;border-radius:16px;padding:0 14px;width:100%;appearance:none}select:focus{outline:0;border-color:var(--ink)}
+#callreq .pill{justify-self:start}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cmsg{font-size:14px;color:#c2260c;min-height:0}.cmsg:empty{display:none}
+.cdone{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--lime)}.cdone b,.cdone span{display:block}.cdone span{font-size:14px;margin-top:2px}
 .talk .book[hidden]{display:none}
 .talk .book b{display:block;font-weight:600}
 .talk .book span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
@@ -321,9 +329,24 @@ footer a:hover{color:var(--lime)}
         <h2>Let's talk.</h2>
         <p>Tell me what you need. I'll reply with a plan and a price.</p>
         <a class="mail" href="mailto:john.a@duckysocial.com">john.a@duckysocial.com</a>
-        <div class="book" id="book" hidden>
-          <div><b>Rather talk it through?</b><span>Book a free 20-minute Google Meet call with John.</span></div>
-          <a class="pill dark" id="book-link" href="#" target="_blank" rel="noopener">Pick a time ›</a>
+        <div class="book" id="book">
+          <div class="bh"><div><b>Rather talk it through?</b><span>Ask for a free 20-minute Google Meet call with John.</span></div>
+          <button class="pill dark" type="button" id="book-open" aria-expanded="false" aria-controls="callreq">Request a call ›</button></div>
+          <form id="callreq" hidden novalidate>
+            <div class="two">
+              <input id="c-name" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+              <input id="c-contact" name="contact" placeholder="Email or WhatsApp" aria-label="Email or WhatsApp" autocomplete="email" required>
+            </div>
+            <div class="two">
+              <input id="c-day" name="day" type="date" aria-label="Preferred day" required>
+              <select id="c-time" name="time" aria-label="Preferred time" required><option value="">Preferred time</option><option>Morning (9am to 12pm)</option><option>Afternoon (12pm to 5pm)</option><option>Evening (5pm to 8pm)</option></select>
+            </div>
+            <input id="c-biz" name="business" placeholder="Business name (optional)" aria-label="Business name">
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="pill dark" type="submit" id="c-send">Request call ›</button>
+            <p class="cmsg" id="c-msg" role="status"></p>
+          </form>
+          <div class="cdone" id="c-done" hidden><b>Thanks, your request is in.</b><span>John will contact you within 24 hours to confirm a time and send your Google Meet link.</span></div>
         </div>
       </div>
       <form id="lead" novalidate>
@@ -386,8 +409,17 @@ footer a:hover{color:var(--lime)}
 const $=i=>document.getElementById(i);
 $('yr').textContent=new Date().getFullYear();
 /* Chat buttons: fill these in and the buttons appear. WhatsApp: country code + number, digits only. LINE: your LINE ID. */
-const BOOKING_URL=''; // paste the booking link here (Calendly, Google Calendar, Cal.com); the card stays hidden while empty
-if(BOOKING_URL){$('book-link').href=BOOKING_URL;$('book').hidden=false}
+const cr=$('callreq'),cm=$('c-msg');
+$('book-open').addEventListener('click',e=>{cr.hidden=!cr.hidden;e.currentTarget.setAttribute('aria-expanded',String(!cr.hidden));if(!cr.hidden)$('c-name').focus()});
+$('c-day').min=new Date().toISOString().slice(0,10);
+cr.addEventListener('submit',async e=>{e.preventDefault();cm.textContent='';
+  const f=Object.fromEntries(new FormData(cr));
+  if(!f.name.trim()||!f.contact.trim()||!f.day||!f.time){cm.textContent='Please fill in your name, contact, day and time.';return}
+  f.tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const b=$('c-send');b.disabled=true;b.textContent='Sending…';
+  try{const r=await fetch('/api/call-request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(f)});
+    if(!r.ok)throw 0;cr.hidden=true;$('book-open').hidden=true;$('c-done').hidden=false}
+  catch{cm.textContent='Sorry, that did not go through. Please message John on WhatsApp or email instead.';b.disabled=false;b.textContent='Request call ›'}});
 const WHATSAPP='66929676648',LINE_ID='';
 if(WHATSAPP){$('chat-wa').href='https://wa.me/'+WHATSAPP;$('chat-wa').hidden=false}
 if(LINE_ID){$('chat-line').href='https://line.me/R/ti/p/~'+encodeURIComponent(LINE_ID);$('chat-line').hidden=false}

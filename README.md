@@ -23,7 +23,7 @@ No build step. Open `index.html` in a browser to preview.
 - **Hero:** "Get your business ___ online." with a lime highlight that rotates every 3 seconds through seen, found, chosen, booked and followed (same effect as johncreatives.com). Floating pills, a faint grid and a **Start a project** button.
 - **Services:** three cards. Social media is from $399 a month, Websites from $899 one-time, and Ads from $349 a month.
 - **Sample work:** tabs for Websites, Ads and Social media (Websites opens first), each in its own style. Every card in every tab is the same 4:3 landscape size (up to 600 × 450px, set by `--cw` and `--ch` on `.panel`). Social posts use the desktop Instagram layout, with the photo on the left and the caption on the right, and they scroll left to right on every screen, using swipe, trackpad, the ← → buttons or the arrow keys. Social media shows phone frames with Instagram posts, Websites shows browser windows with homepages, and Ads shows sponsored Facebook/Instagram posts. The first three Websites cards are real site concepts for Singapore restaurants (dim sum, Vietnamese, South Indian; from the sg-website repo), shown without their real names or logos. The rest are concept samples with example business names. Replace them with real client work by swapping the images in `img/` and the names in the `soc`, `web` and `ads` cards in `index.html`.
-- **Let's talk:** clients tick the services they need, then add their name, business and contact. Send opens a pre-filled email to John. A booking card ("Pick a time") opens John's Google Calendar booking page; set `BOOKING_URL` in index.html, and it is hidden while empty.
+- **Let's talk:** clients tick the services they need, then add their name, business and contact. Send opens a pre-filled email to John. A "Request a call" card lets visitors ask for a free 20-minute Google Meet call (name, contact, preferred day and time). `worker.js` emails the request to John via Cloudflare Email Service and the visitor sees "John will contact you within 24 hours" only after the email is sent; John confirms and sends the Meet link by hand.
 - **Footer:** a dark rounded block with the logo, a one-line description, a Start a project button, and Services, Studio and Get in touch links (email, WhatsApp, LinkedIn, plus About John linking to johncreatives.com). Below that are the copyright line, which updates the year automatically, and a large faded wordmark.
 - **Chat button:** a floating WhatsApp button (bottom right) that opens a chat directly. The number is never shown on the page. To change it, or to add LINE, edit `WHATSAPP` and `LINE_ID` near the top of the script in `index.html`. A button only appears when its value is filled in.
 
@@ -54,6 +54,12 @@ The goal is for ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews to u
 7. Collect Google reviews from the first clients, then add `Review` and `AggregateRating` markup once they're real.
 8. Every few months, ask ChatGPT, Perplexity and Gemini "best social media agency for small businesses in [city]" and note whether Ducky Social shows up.
 
+## Call requests (Cloudflare setup)
+
+1. Cloudflare dashboard → Compute → Email Service → Email Sending → Onboard Domain → duckysocial.com → Done (adds cf-bounce MX/SPF/DKIM records, and DMARC if missing).
+2. Workers & Pages → ducky → Settings → Variables and Secrets → add a **Secret** `CALL_TO` = the inbox john.a@ forwards to (a verified Email Routing destination). Without it the Worker sends to john.a@duckysocial.com, which the Free plan may refuse.
+3. Test the form on duckysocial.com. If sending fails, the visitor is told to use WhatsApp or email instead, so no request is silently lost.
+
 ## Deploy
 
 When the Cloudflare Worker is imported from this repo, every push to `main` redeploys the site.
@@ -68,6 +74,7 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 ## Changelog
 
+- 2026-12-27: Replaced the booking-link card with a "Request a call" form; added `worker.js` (POST /api/call-request → email to John) and the send_email binding in wrangler.jsonc.
 - 2026-12-27: Added a "Book a free 20-minute Google Meet call" card in Let's talk. It stays hidden until `BOOKING_URL` in index.html is set to John's Google Calendar booking page.
 - 2026-12-27: Tab and bookmark icon is now the full Ducky Social logo on white (favicon.svg/png/ico, apple-touch-icon.png).
 - 2026-12-27: Contact email is now john.a@duckysocial.com everywhere (Let's talk link, form recipient, footer, JSON-LD).
