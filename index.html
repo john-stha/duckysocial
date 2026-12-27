@@ -199,6 +199,10 @@ nav.links a:hover{background:#fff}
 .talk h2{font-size:clamp(44px,7vw,96px)}
 .talk .box>div>p{color:var(--mute);margin-top:18px;max-width:34ch}
 .talk .mail{display:inline-block;margin-top:18px;font-weight:500;border-bottom:1px solid currentColor}
+.talk .book{margin-top:28px;background:#fff;border-radius:22px;padding:18px 18px 18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;max-width:460px}
+.talk .book[hidden]{display:none}
+.talk .book b{display:block;font-weight:600}
+.talk .book span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 form{display:grid;gap:12px}
 .picks{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 6px}
 .picks legend{font-size:14px;color:var(--mute);margin-bottom:10px}
@@ -317,6 +321,10 @@ footer a:hover{color:var(--lime)}
         <h2>Let's talk.</h2>
         <p>Tell me what you need. I'll reply with a plan and a price.</p>
         <a class="mail" href="mailto:john.a@duckysocial.com">john.a@duckysocial.com</a>
+        <div class="book" id="book" hidden>
+          <div><b>Rather talk it through?</b><span>Book a free 20-minute call with John.</span></div>
+          <a class="pill dark" id="book-link" href="#" target="_blank" rel="noopener">Pick a time ›</a>
+        </div>
       </div>
       <form id="lead" novalidate>
         <fieldset class="picks">
@@ -378,6 +386,8 @@ footer a:hover{color:var(--lime)}
 const $=i=>document.getElementById(i);
 $('yr').textContent=new Date().getFullYear();
 /* Chat buttons: fill these in and the buttons appear. WhatsApp: country code + number, digits only. LINE: your LINE ID. */
+const BOOKING_URL=''; // paste the booking link here (Calendly, Google Calendar, Cal.com); the card stays hidden while empty
+if(BOOKING_URL){$('book-link').href=BOOKING_URL;$('book').hidden=false}
 const WHATSAPP='66929676648',LINE_ID='';
 if(WHATSAPP){$('chat-wa').href='https://wa.me/'+WHATSAPP;$('chat-wa').hidden=false}
 if(LINE_ID){$('chat-line').href='https://line.me/R/ti/p/~'+encodeURIComponent(LINE_ID);$('chat-line').hidden=false}
