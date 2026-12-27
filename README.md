@@ -9,7 +9,7 @@ Landing page for **Ducky Social** (duckysocial.com), offering three services to 
 - `index.html`: the whole page. HTML, CSS and JS are inline. Fonts come from Google Fonts (Inter Tight).
 - `img/`: free photos from Unsplash (Unsplash License). `social/web/ads.jpg` are the service cards; `s-*`, `w-*`, `a-*` are the Sample work cards. `w-dimsum.jpg`, `w-pho.jpg` and `w-thosai.jpg` are screenshots of real restaurant site concepts from the sg-website repo, with the restaurant name and logo hidden (not Unsplash).
 - `img/logo.png`, `img/logo-light.png`: the Ducky Social logo (light version is used on the dark footer).
-- `favicon.svg`, `favicon.png`, `apple-touch-icon.png`: the duck icon.
+- `favicon.svg`, `favicon.png`, `favicon.ico`, `apple-touch-icon.png`: the tab/bookmark icon (the full Ducky Social logo on white).
 - `og.png`: the 1200×630 share image used when the link is posted on Facebook, LINE, WhatsApp or X.
 - `robots.txt`, `sitemap.xml`: for search engines. AI crawlers are explicitly allowed.
 - `llms.txt`: a plain-text summary of the business for AI assistants.
@@ -68,6 +68,7 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 ## Changelog
 
+- 2026-12-27: Tab and bookmark icon is now the full Ducky Social logo on white (favicon.svg/png/ico, apple-touch-icon.png).
 - 2026-12-27: Contact email is now john.a@duckysocial.com everywhere (Let's talk link, form recipient, footer, JSON-LD).
 - 2026-12-22: Added a South Indian restaurant website concept (img/w-thosai.jpg) as the third Websites card, real name hidden.
 - 2026-12-22: Services now run Websites, Ads, Social media everywhere (service cards, Sample work tabs with Websites open first, contact form, footer).
