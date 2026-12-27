@@ -68,6 +68,7 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 ## Changelog
 
+- 2026-12-27: Contact email is now john.a@duckysocial.com everywhere (Let's talk link, form recipient, footer, JSON-LD).
 - 2026-12-22: Added a South Indian restaurant website concept (img/w-thosai.jpg) as the third Websites card, real name hidden.
 - 2026-12-22: Services now run Websites, Ads, Social media everywhere (service cards, Sample work tabs with Websites open first, contact form, footer).
 - 2026-12-22: Added a Vietnamese restaurant website concept (img/w-pho.jpg) as the second Websites card, with the real name and shop sign hidden.
