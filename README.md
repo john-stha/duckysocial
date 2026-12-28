@@ -8,6 +8,7 @@ Landing page for **Ducky Social** (duckysocial.com), offering three services to 
 
 - `index.html`: the whole page. HTML, CSS and JS are inline. Fonts come from Google Fonts (Inter Tight).
 - `blog/`: the blog. `blog/index.html` is the list, each post is `blog/<post-name>/index.html`, and all of them share `blog/blog.css`.
+- `careers/index.html`: the careers page. It uses `blog/blog.css` plus a few styles of its own.
 - `img/`: free photos from Unsplash (Unsplash License). `social/web/ads.jpg` are the service cards; `s-*`, `w-*`, `a-*` are the Sample work cards. `w-dimsum.jpg`, `w-pho.jpg` and `w-thosai.jpg` are screenshots of real restaurant site concepts from the sg-website repo, with the restaurant name and logo hidden (not Unsplash).
 - `img/logo.png`, `img/logo-light.png`: the Ducky Social logo (light version is used on the dark footer).
 - `favicon.svg`, `favicon.png`, `favicon.ico`, `apple-touch-icon.png`: the tab/bookmark icon (the full Ducky Social logo on white).
@@ -25,7 +26,7 @@ No build step. Open `index.html` in a browser to preview.
 - **Services:** three cards. Social media is from $399 a month, Websites from $899 one-time, and Ads from $349 a month.
 - **Sample work:** tabs for Websites, Ads and Social media (Websites opens first), each in its own style. Every card in every tab is the same 4:3 landscape size (up to 600 × 450px, set by `--cw` and `--ch` on `.panel`). Social posts use the desktop Instagram layout, with the photo on the left and the caption on the right, and they scroll left to right on every screen, using swipe, trackpad, the ← → buttons or the arrow keys. Social media shows phone frames with Instagram posts, Websites shows browser windows with homepages, and Ads shows sponsored Facebook/Instagram posts. The first three Websites cards are real site concepts for Singapore restaurants (dim sum, Vietnamese, South Indian; from the sg-website repo), shown without their real names or logos. The rest are concept samples with example business names. Replace them with real client work by swapping the images in `img/` and the names in the `soc`, `web` and `ads` cards in `index.html`.
 - **Let's talk:** clients tick the services they need, then add their name, business and contact. Send opens a pre-filled email to John. A "Request a call" card lets visitors ask for a free 20-minute Google Meet call (name, contact, preferred day and time). `worker.js` emails the request to John via Cloudflare Email Service and the visitor sees "John will contact you within 24 hours" only after the email is sent; John confirms and sends the Meet link by hand.
-- **Footer:** a dark rounded block with the logo, a one-line description, a Start a project button, and Services, Studio and Get in touch links (including Blog, email and LinkedIn). Below that are the copyright line, which updates the year automatically, and a large faded wordmark.
+- **Footer:** a dark rounded block with the logo, a one-line description, a Start a project button, and Services, Studio and Get in touch links (including Blog, Careers, email and LinkedIn). Below that are the copyright line, which updates the year automatically, and a large faded wordmark.
 - **Chat button:** a floating WhatsApp button (bottom right) that opens a chat directly. The number is never shown on the page. To change it, or to add LINE, edit `WHATSAPP` and `LINE_ID` near the top of the script in `index.html`. A button only appears when its value is filled in.
 
 ## SEO basics (done)
@@ -43,9 +44,16 @@ Linked only from the footer (Studio → Blog), on purpose. It isn't in the top m
 - `/blog/small-business-website-cost/`: targets "how much does a small business website cost". Prices come from the sources listed at the end of the post, checked December 2026. Recheck them once a year and update the year in the title.
 - `/blog/google-business-profile-checklist/`: targets "Google Business Profile checklist". Ticks are saved in the visitor's browser, and there is a print button.
 
-**To add a post:** copy an existing post folder and rename it. Change the title, description, canonical and `og:` tags, the JSON-LD, the date and the text. Then add a card to `blog/index.html` (and its JSON-LD) and a `<url>` to `sitemap.xml`. The header and footer are copied into every page, so a footer change has to be made in `index.html` and each blog page.
+**To add a post:** copy an existing post folder and rename it. Change the title, description, canonical and `og:` tags, the JSON-LD, the date and the text. Then add a card to `blog/index.html` (and its JSON-LD) and a `<url>` to `sitemap.xml`. The header and footer are copied into every page, so a footer change has to be made in `index.html`, `careers/index.html` and each blog page.
 
 **Getting backlinks:** both posts invite people to reuse the table or checklist with a link back. Share them on LinkedIn, link to them from johncreatives.com, and send the checklist to local business groups. Don't buy links or swap them in bulk: Google's spam policies count that as link spam.
+
+## Careers
+
+`/careers/` is linked only from the footer (Studio → Careers). It lists two roles, Social Media Intern and Social Media Executive, and applications go to john.a@duckysocial.com.
+
+- **To close a role:** delete its `<article class="role">` block and update the intro line, the page title and descriptions, and `llms.txt`.
+- **Still to add:** location or remote, pay, and full-time or part-time for each role. Once those are known, add `JobPosting` structured data so the roles can appear in Google's job search.
 
 ## AI search roadmap
 
@@ -86,6 +94,7 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 ## Changelog
 
+- 2026-12-28: Added the careers page (footer link only) with Social Media Intern and Social Media Executive roles. Added it to `sitemap.xml` and `llms.txt`.
 - 2026-12-28: Added the blog (footer link only) with two posts: website cost and Google Business Profile checklist. Added them to `sitemap.xml` and `llms.txt`. Removed the About John link from the footer.
 - 2026-12-28: Hid the Request a call card and all WhatsApp contact (chat button, footer link, form wording) for now. Email is the only contact. To restore: `SHOW_CALL=true` and `WHATSAPP='66929676648'` in index.html, and re-add the footer WhatsApp link.
 - 2026-12-27: Replaced the booking-link card with a "Request a call" form; added `worker.js` (POST /api/call-request → email to John) and the send_email binding in wrangler.jsonc.
