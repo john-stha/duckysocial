@@ -329,7 +329,7 @@ footer a:hover{color:var(--lime)}
         <h2>Let's talk.</h2>
         <p>Tell me what you need. I'll reply with a plan and a price.</p>
         <a class="mail" href="mailto:john.a@duckysocial.com">john.a@duckysocial.com</a>
-        <div class="book" id="book">
+        <div class="book" id="book" hidden>
           <div class="bh"><div><b>Rather talk it through?</b><span>Ask for a free 20-minute Google Meet call with John.</span></div>
           <button class="pill dark" type="button" id="book-open" aria-expanded="false" aria-controls="callreq">Request a call ›</button></div>
           <form id="callreq" hidden novalidate>
@@ -360,7 +360,7 @@ footer a:hover{color:var(--lime)}
           <input id="f-name" placeholder="Your name" aria-label="Your name" autocomplete="name">
           <input id="f-biz" placeholder="Business name" aria-label="Business name" autocomplete="organization">
         </div>
-        <input id="f-contact" placeholder="Phone, WhatsApp or email" aria-label="Phone, WhatsApp or email" autocomplete="email">
+        <input id="f-contact" placeholder="Your email or phone" aria-label="Your email or phone" autocomplete="email">
         <textarea id="f-msg" rows="2" placeholder="Anything else (optional)" aria-label="Anything else"></textarea>
         <button class="pill dark" type="submit">Send ›</button>
         <span id="done" role="status"></span>
@@ -393,7 +393,7 @@ footer a:hover{color:var(--lime)}
       </div>
       <div class="fcol">
         <h4>Get in touch</h4>
-        <ul><li><a href="mailto:john.a@duckysocial.com">Email</a></li><li><a href="https://wa.me/66929676648" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.linkedin.com/in/marketingwithjohn/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+        <ul><li><a href="mailto:john.a@duckysocial.com">Email</a></li><li><a href="https://www.linkedin.com/in/marketingwithjohn/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
       </div>
     </div>
     <div class="fbase">
@@ -419,8 +419,10 @@ cr.addEventListener('submit',async e=>{e.preventDefault();cm.textContent='';
   const b=$('c-send');b.disabled=true;b.textContent='Sending…';
   try{const r=await fetch('/api/call-request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(f)});
     if(!r.ok)throw 0;cr.hidden=true;$('book-open').hidden=true;$('c-done').hidden=false}
-  catch{cm.textContent='Sorry, that did not go through. Please message John on WhatsApp or email instead.';b.disabled=false;b.textContent='Request call ›'}});
-const WHATSAPP='66929676648',LINE_ID='';
+  catch{cm.textContent='Sorry, that did not go through. Please email John instead.';b.disabled=false;b.textContent='Request call ›'}});
+const WHATSAPP='',LINE_ID=''; // hidden for now; WhatsApp number to restore: 66929676648
+const SHOW_CALL=false; // true brings back the Request a call card
+if(SHOW_CALL)$('book').hidden=false;
 if(WHATSAPP){$('chat-wa').href='https://wa.me/'+WHATSAPP;$('chat-wa').hidden=false}
 if(LINE_ID){$('chat-line').href='https://line.me/R/ti/p/~'+encodeURIComponent(LINE_ID);$('chat-line').hidden=false}
 if(WHATSAPP||LINE_ID)$('chat').hidden=false;

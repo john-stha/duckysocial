@@ -74,6 +74,7 @@ To deploy by hand from this folder, run `npx wrangler login` once, then `npx wra
 
 ## Changelog
 
+- 2026-12-28: Hid the Request a call card and all WhatsApp contact (chat button, footer link, form wording) for now. Email is the only contact. To restore: `SHOW_CALL=true` and `WHATSAPP='66929676648'` in index.html, and re-add the footer WhatsApp link.
 - 2026-12-27: Replaced the booking-link card with a "Request a call" form; added `worker.js` (POST /api/call-request → email to John) and the send_email binding in wrangler.jsonc.
 - 2026-12-27: Added a "Book a free 20-minute Google Meet call" card in Let's talk. It stays hidden until `BOOKING_URL` in index.html is set to John's Google Calendar booking page.
 - 2026-12-27: Tab and bookmark icon is now the full Ducky Social logo on white (favicon.svg/png/ico, apple-touch-icon.png).

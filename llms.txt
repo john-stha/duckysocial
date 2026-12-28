@@ -15,4 +15,4 @@ Small and local businesses (cafés, restaurants, shops, salons, clinics, service
 ## Contact
 
 - Website: https://duckysocial.com/
-- Contact form and WhatsApp chat button: https://duckysocial.com/#talk
+- Contact form: https://duckysocial.com/#talk
